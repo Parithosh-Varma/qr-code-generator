@@ -1,0 +1,28 @@
+<section class="card block">
+  <h1 class="title">QR Code Generator</h1>
+  <p class="subtitle">Turn any text, URL, or Wi-Fi string into a scannable QR code — free, no sign-up, no watermarks.</p>
+
+  <label class="label" for="data">Text or URL</label>
+  <textarea id="data" class="field" rows="3" placeholder="Paste anything to encode…" [(ngModel)]="data"></textarea>
+
+  <div class="grid">
+    <div>
+      <label class="label" for="size">Size: {{ size }}px</label>
+      <input id="size" type="range" min="128" max="1024" step="32" [(ngModel)]="size" />
+    </div>
+    <div>
+      <label class="label" for="margin">Margin: {{ margin }}</label>
+      <input id="margin" type="range" min="0" max="10" [(ngModel)]="margin" />
+    </div>
+  </div>
+
+  <div class="actions">
+    <button class="btn btn-primary" (click)="copyQr()" type="button">Copy PNG</button>
+    <button class="btn" (click)="downloadQr()" type="button">Download</button>
+  </div>
+</section>
+
+<section class="card qr-card">
+  <img class="qr-img" [src]="qrUrl" alt="Generated QR code" width="256" height="256" />
+  <p class="qr-hint">Scan with any camera app. Encoding: {{ (data.trim() || sample).slice(0, 42) }}…</p>
+</section>
