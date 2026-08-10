@@ -24,6 +24,24 @@ export class Home {
     window.open(this.qrUrl, '_blank', 'noopener');
   }
 
+  get svgUrl(): string {
+    return `${this.qrUrl}&format=svg`;
+  }
+
+  downloadSvg(): void {
+    fetch(this.svgUrl)
+      .then((r) => r.blob())
+      .then((blob) => {
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'qrcode.svg';
+        a.click();
+        URL.revokeObjectURL(url);
+      })
+      .catch(() => window.open(this.svgUrl, '_blank', 'noopener'));
+  }
+
   copyQr(): void {
     fetch(this.qrUrl)
       .then((r) => r.blob())
