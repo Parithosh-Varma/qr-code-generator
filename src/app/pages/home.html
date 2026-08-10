@@ -5,7 +5,7 @@
   <label class="label" for="data">Text or URL</label>
   <textarea id="data" class="field" rows="3" placeholder="Paste anything to encode…" [(ngModel)]="data"></textarea>
 
-  <div class="grid">
+  <div class="row">
     <div>
       <label class="label" for="size">Size: {{ size }}px</label>
       <input id="size" type="range" min="128" max="1024" step="32" [(ngModel)]="size" />
@@ -16,9 +16,26 @@
     </div>
   </div>
 
+  <label class="label" for="ec">Error correction: {{ ecLevel }}</label>
+  <div class="chips">
+    @for (level of ['L', 'M', 'Q', 'H']; track level) {
+      <button
+        class="chip"
+        [class.chip-active]="ecLevel === level"
+        (click)="ecLevel = level"
+        type="button"
+        [attr.aria-pressed]="ecLevel === level"
+      >
+        {{ level }}
+      </button>
+    }
+    <span class="chips-hint">H = best for damaged/hidden parts</span>
+  </div>
+
   <div class="actions">
     <button class="btn btn-primary" (click)="copyQr()" type="button">Copy PNG</button>
     <button class="btn" (click)="downloadQr()" type="button">Download</button>
+    <button class="btn" (click)="openTab()" type="button">Open full size</button>
   </div>
 </section>
 
