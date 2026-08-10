@@ -13,10 +13,15 @@ export class Home {
   data = '';
   size = 256;
   margin = 1;
+  ecLevel = 'M';
 
   get qrUrl(): string {
     const text = this.data.trim() || this.sample;
-    return `https://api.qrserver.com/v1/create-qr-code/?size=${this.size}x${this.size}&margin=${this.margin}&data=${encodeURIComponent(text)}`;
+    return `https://api.qrserver.com/v1/create-qr-code/?size=${this.size}x${this.size}&margin=${this.margin}&e=${this.ecLevel}&data=${encodeURIComponent(text)}`;
+  }
+
+  openTab(): void {
+    window.open(this.qrUrl, '_blank', 'noopener');
   }
 
   copyQr(): void {
