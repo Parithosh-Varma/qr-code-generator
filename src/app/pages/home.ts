@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, HostListener } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 
 @Component({
@@ -54,5 +54,20 @@ export class Home {
     a.href = this.qrUrl;
     a.download = 'qrcode.png';
     a.click();
+  }
+
+  @HostListener('document:keydown', ['$event'])
+  handleKeyboardEvent(event: KeyboardEvent): void {
+    // Ctrl/Cmd + K to focus input
+    if ((event.ctrlKey || event.metaKey) && event.key === 'k') {
+      event.preventDefault();
+      const input = document.querySelector('input');
+      if (input) input.focus();
+    }
+    // Ctrl/Cmd + Enter to download QR code
+    if ((event.ctrlKey || event.metaKey) && event.key === 'Enter') {
+      event.preventDefault();
+      this.downloadQr();
+    }
   }
 }
